@@ -197,7 +197,7 @@ def read_matrix_input():
             print("Enter numbers separated by spaces or commas")
             continue
         if len(row) != n or not np.all(np.isfinite(row)):
-            print(f"Enter exactly {n} finite numbers.")
+            print(f"Enter exactly {n} whole numbers.")
             continue
         rows.append(row)
     return np.array(rows)
