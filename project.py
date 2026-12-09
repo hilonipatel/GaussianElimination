@@ -202,5 +202,45 @@ def read_matrix_input():
         rows.append(row)
     return np.array(rows)
 
+'''
+    read_matrix_file - read and validate a square matrix from input.txt.
+'''
+def read_matrix_file():
+    filename = Path(__file__).resolve().parent / "input.txt"
+    try:
+        matrix = np.loadtxt(filename, dtype=float, ndmin=2)
+
+        if matrix.size == 0 or matrix.shape[0] != matrix.shape[1]:
+            print("The matrix must be a non-empty square matrix.")
+            return None
+
+        if not np.all(np.isfinite(matrix)):
+            print("The matrix must contain finite numbers.")
+            return None
+
+        return matrix
+
+    except (OSError, ValueError) as exc:
+        print(f"Unable to read {exc}")
+        return None
+
+    
+'''
+    select_input allow the user to choose between terminal and text file input.
+'''
+def select_input():
+    print("\nGaussian Elimination Experiment")
+    print("1. Enter matrix manually")
+    print("2. Read matrix from a text file uses input.txt")
+
+    while True:
+        choice = input("Select 1 or 2: ").strip()
+        if choice == "1":
+            return read_matrix_input()
+        elif choice == "2":
+            return read_matrix_file()
+        else:
+            print("Wrong!! Please enter 1 or 2.")
+
 if __name__ == "__main__":
-    run(read_matrix_input())
+    run(select_input())
